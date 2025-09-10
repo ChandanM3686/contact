@@ -817,6 +817,7 @@ if __name__ == '__main__':
         print("[USAGE OPTIONS]")
         print("1. Web Interface: Visit http://127.0.0.1:5000")
         print("2. Command Line: python combine.py <linkedin_url>")
+        print("3. Production: venv/bin/gunicorn --bind 0.0.0.0:3004 combine:app")
         print()
         print("[ENDPOINTS]")
         print("  - GET /: Fast extraction web interface")
@@ -824,4 +825,9 @@ if __name__ == '__main__':
         print("  - GET /fast-result/<request_id>: Get extraction results")
         print("="*60)
         
-        app.run(debug=True, host='0.0.0.0', port=5000)
+        # For production deployment with gunicorn
+        if __name__ != '__main__':
+            # This will be used when running with gunicorn
+            pass
+        else:
+            app.run(debug=True, host='0.0.0.0', port=5000)
